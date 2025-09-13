@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Babe!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+        .card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        /* Updated Romantic floating hearts animation */
+        .heart {
+            position: fixed;
+            /* Increased size */
+            font-size: 2.5rem; 
+            color: white;
+            opacity: 0;
+            /* Slower, more romantic animation */
+            animation: floatUp 15s linear infinite; 
+            bottom: -100px;
+            text-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+        }
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-105vh) rotate(15deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-rose-500 via-red-600 to-purple-900">
+
+    <div id="hearts-container"></div>
+
+    <div class="container mx-auto p-4 sm:p-8 min-h-screen flex items-center justify-center">
+        <div class="card w-full max-w-4xl rounded-2xl shadow-2xl p-6 sm:p-10 text-center relative overflow-hidden">
+            
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-pink-300 rounded-full opacity-30"></div>
+            <div class="absolute -bottom-16 -left-12 w-48 h-48 bg-purple-300 rounded-full opacity-20"></div>
+
+            <header class="relative z-10">
+                <h1 class="font-dancing text-5xl sm:text-7xl font-bold text-gray-800 text-shadow">Happy Birthday, My Babe!</h1>
+                <p class="text-gray-600 mt-2 text-lg">To the one who makes my world brighter</p>
+            </header>
+
+            <main class="mt-8 relative z-10">
+                <!-- Image with your photo file -->
+                <img src="Photo.jpg" 
+                     alt="A special moment" 
+                     class="w-full max-w-lg mx-auto rounded-xl shadow-lg border-4 border-white object-cover">
+                
+                <!-- Your birthday wish -->
+                <div class="text-left mt-8 bg-white/50 p-6 rounded-lg">
+                    <h2 class="font-dancing text-3xl text-rose-500 mb-4">A Few Words For You:</h2>
+                    <p class="text-gray-700 text-lg leading-relaxed">
+                        Happy birthday, babe ❤️ Thank you for accidentally swiping right on me on Tinder — it led us here, and I’m so grateful we matched and have been together ever since. 
+                        <br><br>
+                        Thank you for everything you’ve done for me and for making my time here so pleasant and enjoyable. I’ll always cherish the memories we’ve made and look forward to all the ones ahead. 
+                        <br><br>
+                        Wishing my short-leg all the happiness, love, peace — and maybe even a little extra height 😘😂 Stay the same kind, loving, and cute person you’ve always been.
+                    </p>
+                </div>
+
+                <div class="mt-10">
+                    <h2 class="font-dancing text-4xl text-gray-800 mb-4">A Little Trip Down Memory Lane...</h2>
+                    <!-- Video with your video file -->
+                    <video class="w-full rounded-xl shadow-lg border-4 border-white" controls>
+                        <source src="Video.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <p class="text-sm text-gray-500 mt-2 italic">Psst! Don't forget to press play!</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Romantic floating hearts effect
+        const heartsContainer = document.getElementById('hearts-container');
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 8) + 12 + 's'; // 12 to 20 seconds
+            heart.style.transform = `scale(${(Math.random() * 0.5) + 0.8})`; // Vary size
+            
+            // Randomly use different romantic emojis
+            const heartEmojis = ['🤍', '💕', '💖', '✨', '🌹'];
+            heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            
+            heartsContainer.appendChild(heart);
+            
+            // Remove the heart after the animation is done
+            setTimeout(() => {
+                heart.remove();
+            }, 20000);
+        }
+
+        setInterval(createHeart, 400); // Create a new heart/rose every 400ms
+    </script>
+</body>
+</html>
+
